@@ -1,0 +1,86 @@
+<!DOCTYPE internal html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>PT ECOAS Employee Management</h1>
+
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-box">
+                <ul>
+                    <% errors.forEach(function(error) { %>
+                        <li><%= error %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        <% } %>
+
+        <div class="card">
+            <h2>Add New Employee</h2>
+            <form action="/add" method="POST">
+                <div class="form-group">
+                    <label for="name">Name (5-20 characters):</label>
+                    <input type="text" id="name" name="name" value="<%= formData ? formData.name : '' %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age (> 20):</label>
+                    <input type="number" id="age" name="age" value="<%= formData ? formData.age : '' %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address (10-40 characters):</label>
+                    <input type="text" id="address" name="address" value="<%= formData ? formData.address : '' %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone (9-12 characters, starts with 08):</label>
+                    <input type="text" id="phone" name="phone" value="<%= formData ? formData.phone : '' %>" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Employee</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Employee List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (employees.length === 0) { %>
+                        <tr>
+                            <td colspan="6" style="text-align: center;">No employees found.</td>
+                        </tr>
+                    <% } else { %>
+                        <% employees.forEach(function(emp) { %>
+                            <tr>
+                                <td><%= emp.id %></td>
+                                <td><%= emp.name %></td>
+                                <td><%= emp.age %></td>
+                                <td><%= emp.address %></td>
+                                <td><%= emp.phone %></td>
+                                <td>
+                                    <a href="/edit/<%= emp.id %>" class="btn btn-small btn-warning">Edit</a>
+                                    <form action="/delete/<%= emp.id %>" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Are you sure you want to delete this employee?');">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

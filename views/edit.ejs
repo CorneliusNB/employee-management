@@ -1,0 +1,54 @@
+<!DOCTYPE internal html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Employee</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Edit Employee - <%= employee.name %>
+        </h1>
+
+        <% if (errors && errors.length> 0) { %>
+            <div class="error-box">
+                <ul>
+                    <% errors.forEach(function(error) { %>
+                        <li>
+                            <%= error %>
+                        </li>
+                        <% }); %>
+                </ul>
+            </div>
+            <% } %>
+
+                <div class="card">
+                    <form action="/edit/<%= employee.id %>" method="POST">
+                        <div class="form-group">
+                            <label for="name">Name (5-20 characters):</label>
+                            <input type="text" id="name" name="name" value="<%= employee.name %>" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age (> 20):</label>
+                            <input type="number" id="age" name="age" value="<%= employee.age %>" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address (10-40 characters):</label>
+                            <input type="text" id="address" name="address" value="<%= employee.address %>" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone (9-12 characters, starts with 08):</label>
+                            <input type="text" id="phone" name="phone" value="<%= employee.phone %>" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Employee</button>
+                        <a href="/" class="btn"
+                            style="text-decoration: none; display: inline-block; margin-left: 10px;">Cancel</a>
+                    </form>
+                </div>
+    </div>
+</body>
+
+</html>
